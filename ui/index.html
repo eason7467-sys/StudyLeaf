@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-accent="indigo">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <title>随课 4.0 · 学习工作台</title>
+ <link rel="icon" type="image/png" href="./brand-icon.png" />
+ <link rel="stylesheet" href="./katex/katex.min.css" />
+ <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+ <div id="app" class="app-shell">
+  <!-- Top Integrated Titlebar -->
+  <header class="titlebar" id="titlebar">
+   <div class="titlebar-left">
+    <button class="icon-btn" id="btn-sidebar" title="折叠 / 展开侧栏">
+     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-header" title="折叠 / 展开顶部工具栏">
+     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    </button>
+    <div class="brand-chip">
+     <span class="brand-mark">
+      <img src="./brand-icon.png" alt="随课" />
+     </span>
+     <span class="brand-name">随课</span>
+     <span class="brand-ver">4.0</span>
+    </div>
+   </div>
+   <div class="titlebar-drag" id="titlebar-drag">
+    <span class="titlebar-target" id="titlebar-target"></span>
+   </div>
+   <div class="titlebar-right">
+    <button class="pill-btn subtle" id="btn-ball" title="缩成桌面悬浮球继续采集">
+     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+     <span>只留悬浮球</span>
+    </button>
+    <div class="win-controls">
+     <button class="win-btn" id="win-min" title="最小化">
+      <svg viewBox="0 0 24 24"><line x1="6" y1="12" x2="18" y2="12"/></svg>
+     </button>
+     <button class="win-btn" id="win-max" title="最大化 / 还原">
+      <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.8"/></svg>
+     </button>
+     <button class="win-btn danger" id="win-close" title="关闭">
+      <svg viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg>
+     </button>
+    </div>
+   </div>
+  </header>
+
+  <!-- Main Split Layout -->
+  <div class="workspace" id="workspace">
+   <!-- Sidebar -->
+   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+     <div class="sidebar-section-head">
+      <span class="section-label">学习空间</span>
+      <button class="mini-pill-btn" id="btn-new-course" title="新建课程或随手便签">
+       <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+       <span>新建</span>
+      </button>
+     </div>
+     <nav class="course-tree" id="course-tree"></nav>
+    </div>
+
+    <!-- Outline of current chapter/course notes -->
+    <div class="sidebar-outline" id="sidebar-outline">
+     <div class="sidebar-section-head">
+      <span class="section-label" id="outline-label">知识点目录</span>
+      <button class="icon-btn xs" id="btn-new-card" title="手动添加知识点">
+       <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+     </div>
+     <div class="outline-list" id="outline-list"></div>
+    </div>
+
+    <div class="sidebar-footer">
+     <button class="footer-btn" id="btn-settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>
+      <span>设置</span>
+     </button>
+     <button class="footer-btn" id="btn-archives">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+      <span>归档</span>
+     </button>
+     <button class="footer-btn" id="btn-help">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg>
+      <span>指南</span>
+     </button>
+    </div>
+   </aside>
+
+   <!-- Main Content Area -->
+   <main class="main-pane" id="main-pane">
+    <!-- Ambient soft top glow (replaces cheap cartoon sticker) -->
+    <div class="ambient-glow"></div>
+
+    <!-- Course Header & Action Bar -->
+    <section class="page-header" id="page-header">
+     <div class="header-meta-row">
+      <div class="breadcrumb" id="breadcrumb">学习空间</div>
+      <div class="header-badges" id="header-badges"></div>
+     </div>
+     <div class="header-title-row">
+      <h1 class="page-title" id="page-title">从一节课开始</h1>
+     </div>
+     <div class="toolbar-row">
+      <div class="segmented" id="segmented">
+       <button class="seg-btn active" data-tab="notes">复习笔记</button>
+       <button class="seg-btn" data-tab="inbox">收集箱</button>
+      </div>
+      <div class="action-cluster">
+       <button class="pill-btn" id="btn-capture" title="框选截图">
+        <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1.2"/></svg>
+        <span>截图</span>
+       </button>
+       <button class="pill-btn" id="btn-record" title="录音（开始时自动绑定当前课程与最新原图）">
+        <span class="rec-dot"></span>
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></svg>
+        <span id="btn-record-label">录音</span>
+       </button>
+       <button class="pill-btn" id="btn-add-more" title="更多收集方式">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>添加</span>
+       </button>
+       <button class="icon-btn" id="btn-course-more" title="课程更多操作">
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+       </button>
+       <button class="pill-btn primary" id="btn-organize">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+        <span id="btn-organize-label">生成复习笔记</span>
+       </button>
+      </div>
+     </div>
+    </section>
+
+    <!-- View 1: Notes Reader -->
+    <section class="view-pane" id="view-notes">
+     <!-- Left Outline & Quick-Jump Rail (inspired by classic StudyLeaf CourseRail) -->
+     <aside class="note-rail hidden" id="note-rail" aria-label="笔记定位幅条">
+      <div class="rail-ticks" id="rail-ticks"></div>
+      <div class="rail-drawer" id="rail-drawer">
+       <div class="rail-drawer-head">
+        <span>快速定位</span>
+        <span class="rail-count" id="rail-count"></span>
+       </div>
+       <div class="rail-list" id="rail-list"></div>
+      </div>
+     </aside>
+     <div class="notes-scroll" id="notes-scroll">
+      <div class="notes-container" id="notes-container"></div>
+     </div>
+     <!-- Floating Font Size & Page Canvas Zoom Control -->
+     <div class="zoom-pill hidden" id="zoom-pill">
+      <button class="zoom-btn" id="font-out" title="单独缩小字体">A-</button>
+      <button class="zoom-val" id="font-reset" title="点击还原默认字号">15px</button>
+      <button class="zoom-btn" id="font-in" title="单独放大字体">A+</button>
+      <span class="zoom-sep"></span>
+      <button class="zoom-btn" id="zoom-out" title="缩小整页画幅 (Ctrl+滚轮)">−</button>
+      <button class="zoom-val" id="zoom-reset" title="点击还原 100% 画幅">100%</button>
+      <button class="zoom-btn" id="zoom-in" title="放大整页画幅 (Ctrl+滚轮)">＋</button>
+      <button class="zoom-btn fit" id="zoom-fit" title="一键放大铺满当前窗口宽度">适宽</button>
+     </div>
+    </section>
+
+    <!-- View 2: Evidence Inbox -->
+    <section class="view-pane hidden" id="view-inbox">
+     <div class="inbox-grid">
+      <div class="inbox-list-col">
+       <div class="inbox-search-bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="20" y2="20"/></svg>
+        <input type="text" id="inbox-search" placeholder="搜索文字、识别内容或口述…" />
+       </div>
+       <div class="inbox-filters" id="inbox-filters">
+        <button class="chip active" data-kind="all">全部</button>
+        <button class="chip" data-kind="image">图片</button>
+        <button class="chip" data-kind="audio">录音</button>
+        <button class="chip" data-kind="text">文字</button>
+        <button class="chip trash-chip" id="btn-trash">已删除</button>
+       </div>
+       <div class="inbox-items" id="inbox-items"></div>
+      </div>
+      <div class="inbox-detail-col" id="inbox-detail"></div>
+     </div>
+    </section>
+
+    <!-- Bottom Subtle Status Bar -->
+    <footer class="statusbar" id="statusbar">
+     <span class="status-dot" id="status-dot"></span>
+     <span class="status-text" id="status-text">就绪</span>
+     <span class="status-spacer"></span>
+     <span class="status-hint" id="status-hint">Ctrl+Alt+S 框选截图 · Ctrl+Alt+V 粘贴</span>
+    </footer>
+
+    <!-- Full-pane Drop Overlay -->
+    <div class="drop-overlay hidden" id="drop-overlay">
+     <div class="drop-overlay-card">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <div class="drop-overlay-title">松手收进随课</div>
+      <div class="drop-overlay-sub" id="drop-overlay-target"></div>
+     </div>
+    </div>
+   </main>
+  </div>
+ </div>
+
+ <!-- Popover Menu -->
+ <div class="popover-menu hidden" id="popover-menu"></div>
+
+ <!-- Modal Backdrop -->
+ <div class="modal-backdrop hidden" id="modal-backdrop">
+  <div class="modal-dialog" id="modal-dialog"></div>
+ </div>
+
+ <!-- Image Lightbox -->
+ <div class="lightbox hidden" id="lightbox">
+  <div class="lightbox-bar">
+   <span class="lightbox-caption" id="lightbox-caption">原图预览</span>
+   <div class="lightbox-actions">
+    <button class="pill-btn subtle" id="lightbox-open-ext">用默认应用打开</button>
+    <button class="icon-btn" id="lightbox-close" title="关闭 (Esc)">
+     <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+   </div>
+  </div>
+  <div class="lightbox-stage" id="lightbox-stage">
+   <img id="lightbox-img" alt="原图" />
+  </div>
+ </div>
+
+ <script src="./katex/katex.min.js"></script>
+ <script src="./app.js"></script>
+</body>
+</html>
